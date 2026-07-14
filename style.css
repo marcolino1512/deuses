@@ -307,6 +307,16 @@ header{
     .thumbnail .item:not(:first-child){
         display: none;
     }
+    /* A animação "showThumbnail" (cresce de width:0/opacity:0 até o
+       tamanho normal) foi pensada para uma nova miniatura entrando
+       numa fileira. Com só uma miniatura visível no mobile, ela fica
+       muito evidente e parece a imagem "encolhendo e voltando ao
+       normal" — por isso é desligada aqui. */
+    .carousel.prev .thumbnail .item:nth-child(1),
+    .carousel.next .thumbnail .item:nth-last-child(1){
+        animation: none;
+        opacity: 1;
+    }
 
     /* Setas de navegação centralizadas, com alvo de toque maior (>=44px) */
     .arrows{
