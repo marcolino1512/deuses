@@ -222,7 +222,7 @@ header{
 }
 .carousel.next .time,
 .carousel.prev .time{
-    animation: runningTime 3s linear 1 forwards;
+    animation: runningTime 1.5s linear 1 forwards;
 }
 @keyframes runningTime{
     from{width: 100%}
@@ -254,6 +254,7 @@ header{
 .carousel.next .arrows button,
 .carousel.prev .arrows button{
     pointer-events: none;
+    opacity: .5;
 }
 .carousel.prev .list .item:nth-child(2) .content .author,
 .carousel.prev .list .item:nth-child(2) .content .title,

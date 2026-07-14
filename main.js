@@ -36,7 +36,9 @@ let timeDom = document.querySelector('.carousel .time');
 thumbnailBorderDom.appendChild(thumbnailItemsDom[0]);
 
 // Define o tempo de duração da animação e o tempo de espera para o próximo slide automático
-let timeRunning = 3000; // Tempo da animação (em milissegundos)
+// timeRunning precisa ser >= à duração da animação mais longa disparada por .next/.prev
+// (contentOut, 1.5s, em style.css) para as setas não ficarem travadas mais tempo que o necessário.
+let timeRunning = 1500; // Tempo da animação (em milissegundos)
 let timeAutonext = 9000; // Tempo de espera para o próximo slide automático (em milissegundos)
 
 // Adiciona um evento de clique ao botão de reprodução
