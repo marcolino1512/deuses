@@ -64,8 +64,17 @@ prevDom.onclick = function () {
 // Inicializa o temporizador para o próximo slide automático
 let runTimeOut;
 let runNextAuto = setTimeout(() => {
-  nextDom.click();
+  showSlider('next');
 }, timeAutonext);
+
+// Impede que uma nova transição comece enquanto a anterior ainda está
+// rodando. É a trava "de verdade": o CSS (pointer-events em .arrows
+// button) só cobre cliques manuais e é ignorado por cliques sintéticos
+// (ex: o avanço automático chamava nextDom.click()), então sem esta
+// flag era possível iniciar "next" e "prev" quase ao mesmo tempo, o
+// que deixava as classes "next"/"prev" coexistindo e a animação de
+// encolher a imagem (outFrame) disparando mais de uma vez em sequência.
+let isAnimating = false;
 
 /**
  * Avança ou volta um slide do carrossel.
@@ -78,6 +87,11 @@ let runNextAuto = setTimeout(() => {
  * @param {'next'|'prev'} type - Direção da navegação.
  */
 function showSlider(type) {
+  // Ignora cliques (ou o avanço automático) enquanto a transição atual
+  // ainda não terminou, em vez de empilhar animações uma sobre a outra.
+  if (isAnimating) return;
+  isAnimating = true;
+
   // Seleciona os itens do carrossel e do slider
   let SliderItemsDom = SliderDom.querySelectorAll('.carousel .list .item');
   let thumbnailItemsDom = document.querySelectorAll('.carousel .thumbnail .item');
@@ -106,6 +120,8 @@ function showSlider(type) {
   runTimeOut = setTimeout(() => {
     carouselDom.classList.remove('next');
     carouselDom.classList.remove('prev');
+    // Só libera uma nova transição depois que a atual realmente terminou
+    isAnimating = false;
   }, timeRunning);
 
   // Limpa o temporizador do próximo slide automático
@@ -113,6 +129,6 @@ function showSlider(type) {
 
   // Define um novo temporizador para o próximo slide automático
   runNextAuto = setTimeout(() => {
-    nextDom.click();
+    showSlider('next');
   }, timeAutonext);
 }
